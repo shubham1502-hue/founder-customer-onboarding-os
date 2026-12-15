@@ -23,30 +23,16 @@ The [order-to-ERP acceptance case](docs/order-to-erp-acceptance-case.md) demonst
 
 | If the operating problem is... | Use this repo | Use the adjacent repo instead when... |
 | --- | --- | --- |
-| Closed-won customers are not reaching activation | Yes | Use `founder-led-sales-call-os` before close-won when call learning and deal rescue are the problem. |
+| Closed-won customers are not reaching activation | Yes | Review sales call evidence and deal risks before close-won. |
 | Owner gaps, blockers, SLA risk, training, integration, or migration are slowing activation | Yes | Use `revops-infrastructure-playbook` if CRM fields and handoff architecture are the root issue. |
-| Activated customers need renewal, expansion, churn, or proof tracking | No | Use `founder-retention-expansion-os` after activation. |
-| Onboarding blockers should become product or documentation decisions | No | Use `founder-product-feedback-roadmap-os` for roadmap and non-product fix decisions. |
+| Activated customers need renewal, expansion, churn, or proof tracking | No | Use the customer success team's post-activation review. |
+| Onboarding blockers should become product or documentation decisions | No | Route evidence to product or operations for review. |
 
 ## Non-technical starting point
 
-If you are a founder and want the no-code version first, start with the matching kit in:
-[Founder OS Adoption Kit](https://github.com/shubham1502-hue/founder-os-adoption-kit)
+Start with the sample inputs and [founder onboarding memo](outputs/founder_onboarding_memo.md). Use the memo to identify accounts stuck after closing, unclear ownership, training or integration blockers, and the next action for each owner. The base workflow is deterministic, offline-first, and does not require paid APIs or an LLM.
 
-This repo is the deeper module. The adoption kit gives you the simple template, sample input, founder prompt, and sample output.
-
-Start with the [Onboarding Risk Kit](https://github.com/shubham1502-hue/founder-os-adoption-kit/tree/main/starter-kits/onboarding-risk-kit).
-
-This helps founders prevent closed-won customers from getting stuck after the sale. The memo tells you:
-
-- Which customers are stuck after closing
-- Which accounts need founder attention this week
-- Which handoffs, owners, blockers, payments, trainings, integrations, and migrations are creating activation risk
-- What action each owner should take next
-
-The base workflow is deterministic, offline-first, and does not require paid APIs or an LLM.
-
-Start here:
+To reproduce the sample:
 
 ```bash
 make install
@@ -209,18 +195,14 @@ Non-technical path:
 - Run one command
 - Read one memo
 
-## Where this fits in the Founder OS
+## Related public case studies
 
-- Use [ai-gtm-command-center](https://github.com/shubham1502-hue/ai-gtm-command-center) before calls to research accounts and prepare outreach.
-- Use [founder-led-sales-call-os](https://github.com/shubham1502-hue/founder-led-sales-call-os) after sales calls to extract objections and deal rescue actions.
-- Use [founder-os-revenue-engine](https://github.com/shubham1502-hue/founder-os-revenue-engine) to diagnose funnel leakage.
-- Use `founder-customer-onboarding-os` after close-won to track activation and onboarding risk.
-- Use [founder-retention-expansion-os](https://github.com/shubham1502-hue/founder-retention-expansion-os) after activation to monitor customer health, renewal risk, expansion readiness, churn drivers, and proof opportunities.
-- Use [founder-product-feedback-roadmap-os](https://github.com/shubham1502-hue/founder-product-feedback-roadmap-os) when onboarding blockers, activation gaps, support issues, training gaps, or implementation friction should become roadmap decisions or non-product fixes.
-- Use [founder-weekly-operating-review-agent](https://github.com/shubham1502-hue/founder-weekly-operating-review-agent) to roll onboarding risks into the weekly operating review.
-- Use [board-pack-investor-update-agent](https://github.com/shubham1502-hue/board-pack-investor-update-agent) if onboarding, activation, or retention risk needs board or investor narrative.
-- Use [founder-ai-workflow-roi-os](https://github.com/shubham1502-hue/founder-ai-workflow-roi-os) if onboarding workflows should be automated, hired for, outsourced, or left manual.
-- Use [founder-os](https://github.com/shubham1502-hue/founder-os) as the umbrella operating system.
+- [RevOps Infrastructure](https://github.com/shubham1502-hue/revops-infrastructure-playbook) for CRM handoffs and process ownership.
+- [Revenue Engine](https://github.com/shubham1502-hue/founder-os-revenue-engine) for funnel context before close-won.
+- [Board Pack](https://github.com/shubham1502-hue/board-pack-investor-update-agent) for reviewed executive reporting.
+- [Workflow Automation ROI](https://github.com/shubham1502-hue/founder-ai-workflow-roi-os) for resource-allocation decisions.
+
+These examples are optional context; the onboarding model runs independently.
 
 ## Input format
 
@@ -298,13 +280,9 @@ The founder attention queue is not a black box. It combines risk, contract value
 
 See [docs/scoring-methodology.md](docs/scoring-methodology.md) for the full scoring explanation.
 
-## After activation
+## After activation and product feedback
 
-Founder Customer Onboarding OS helps customers reach activation. After activation, use [Founder Retention Expansion OS](https://github.com/shubham1502-hue/founder-retention-expansion-os) to monitor customer health, renewal risk, expansion readiness, churn drivers, and proof opportunities.
-
-## Product feedback handoff
-
-[Founder Customer Onboarding OS](https://github.com/shubham1502-hue/founder-customer-onboarding-os) surfaces onboarding blockers, activation gaps, support issues, training gaps, and implementation friction. [Founder Product Feedback Roadmap OS](https://github.com/shubham1502-hue/founder-product-feedback-roadmap-os) can turn those signals into roadmap decisions or non-product fixes.
+After activation, hand customer health, renewals and expansion opportunities to the customer success owner. Route recurring implementation friction to product, support or operations according to the evidence. Track the decision and verify its impact separately.
 
 ## Example founder workflow
 
@@ -335,44 +313,11 @@ Customize `config/scoring_rules.yml` for:
 
 Customize `src/founder_customer_onboarding/reporting.py` if you want different output formats.
 
-## Standalone or integrated
+## Operating handoff
 
-Standalone:
-Use this repo by itself if you only need a post-sale onboarding control tower for activation risk, SLA issues, owner gaps, and founder attention accounts. Fork it, replace the sample input, run the workflow or copy the templates, and use the main output in your next founder review.
+The model runs standalone. Start with signed commercial requirements, CRM handoff fields, mapping and migration requirements, and named implementation owners. Review the onboarding health scorecard, founder attention queue, SLA risk list, activation matrix and weekly memo.
 
-Integrated:
-Use this repo with the Founder OS ecosystem if you want to connect it to adjacent operating workflows.
-
-- Use after close-won.
-- Feed onboarding risk into [founder-weekly-operating-review-agent](https://github.com/shubham1502-hue/founder-weekly-operating-review-agent).
-- Move activated accounts into [founder-retention-expansion-os](https://github.com/shubham1502-hue/founder-retention-expansion-os) for post-activation health, renewal, expansion, and proof tracking.
-- Feed onboarding blockers, activation gaps, and implementation friction into [founder-product-feedback-roadmap-os](https://github.com/shubham1502-hue/founder-product-feedback-roadmap-os) when the signal may need product, onboarding, support, or documentation decisions.
-- Feed activation or retention risks into [board-pack-investor-update-agent](https://github.com/shubham1502-hue/board-pack-investor-update-agent) when needed.
-- Use [founder-ai-workflow-roi-os](https://github.com/shubham1502-hue/founder-ai-workflow-roi-os) if onboarding workflows become repetitive or ops-heavy.
-
-## Lifecycle handoff
-
-Before:
-
-- [founder-led-sales-call-os](https://github.com/shubham1502-hue/founder-led-sales-call-os) for sales call context and deal risk.
-- [founder-os-revenue-engine](https://github.com/shubham1502-hue/founder-os-revenue-engine) for close-won and funnel leakage context.
-- [revops-infrastructure-playbook](https://github.com/shubham1502-hue/revops-infrastructure-playbook) for CRM handoffs and owner fields.
-
-This repo produces:
-
-- Onboarding health scorecard
-- Founder attention queue
-- SLA risk list
-- Activation matrix
-- Weekly onboarding memo
-
-After:
-
-- [founder-retention-expansion-os](https://github.com/shubham1502-hue/founder-retention-expansion-os) after activation for retention risk, renewal risk, expansion readiness, churn drivers, and customer proof.
-- [founder-product-feedback-roadmap-os](https://github.com/shubham1502-hue/founder-product-feedback-roadmap-os) when onboarding signals should become roadmap decisions or non-product fixes.
-- [founder-weekly-operating-review-agent](https://github.com/shubham1502-hue/founder-weekly-operating-review-agent) for weekly leadership review.
-- [board-pack-investor-update-agent](https://github.com/shubham1502-hue/board-pack-investor-update-agent) when onboarding or activation risk needs investor narrative.
-- [founder-ai-workflow-roi-os](https://github.com/shubham1502-hue/founder-ai-workflow-roi-os) when onboarding work should be automated, piloted, hired for, outsourced, or kept manual.
+Before go-live, confirm test evidence and customer acceptance. After activation, transfer ownership to customer success and route unresolved blockers to the appropriate team. Review material risks with leadership; do not treat a heuristic score as a substitute for evidence.
 
 ## Why this matters
 
