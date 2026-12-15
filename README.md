@@ -6,6 +6,10 @@ Use this between close-won and activation. It is not a sales repo, not a retenti
 
 Replace one CSV, edit one YAML file, run one command, and open the founder onboarding memo.
 
+## Implementation controls: independent worked example
+
+The [order-to-ERP acceptance case](docs/order-to-erp-acceptance-case.md) demonstrates mapping validation, duplicate detection, missing records, and exception ownership in a small fictional integration. It is separate from the customer health model and provides a reproducible example of the evidence an implementation owner could review before customer acceptance. It is not an employer implementation.
+
 ## Start here
 
 | Reader | Open first | Why | CTA |
@@ -257,6 +261,12 @@ Required columns:
 - `payment_status`: Paid, invoiced current, invoice pending, overdue, unpaid, or payment failed
 - `renewal_risk_signal`: None, watch, budget concern, risk, churn risk, executive concern, or expansion potential
 - `notes`: Optional context
+
+## Go-live review
+
+The activation matrix checks the evidence for a go-live review separately from a customer's recorded activation status. For accounts with integration or data migration in scope, verify field mappings and record technical checks with the implementation owner. Open blockers or failed checks put the review on hold. All open accounts need activation criteria, an onboarding owner, training completion, and customer UAT sign-off.
+
+The optional columns `field_mapping_status`, `technical_validation_status`, and `uat_status` carry the evidence recorded by milestone owners. Older CSVs load without these columns. The matrix shows which evidence an open account needs to move forward. A ready row prompts a go-live review and handoff with the customer team.
 
 ## Output files
 

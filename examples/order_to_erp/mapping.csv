@@ -1,0 +1,5 @@
+kind,source,target
+sku,A,I-A
+sku,B,I-B
+warehouse,North,W-N
+warehouse,South,W-S
