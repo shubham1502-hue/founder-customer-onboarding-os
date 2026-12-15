@@ -1,0 +1,7 @@
+po_line_id,sku,warehouse,quantity,unit_price_inr
+P001,A,North,10,100
+P002,A,North,5,100
+P003,B,North,8,200
+P004,B,South,4,200
+P005,A,South,3,100
+P006,C,North,2,150

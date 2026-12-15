@@ -6,6 +6,10 @@ Use this between close-won and activation. It is not a sales repo, not a retenti
 
 Replace one CSV, edit one YAML file, run one command, and open the founder onboarding memo.
 
+## Implementation controls: independent worked example
+
+The [order-to-ERP acceptance case](docs/order-to-erp-acceptance-case.md) demonstrates mapping validation, duplicate detection, missing records, and exception ownership in a small fictional integration. It is separate from the customer health model and provides a reproducible example of the evidence an implementation owner could review before customer acceptance. It is not an employer implementation.
+
 ## Start here
 
 | Reader | Open first | Why | CTA |

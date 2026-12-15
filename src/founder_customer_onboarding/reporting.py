@@ -81,6 +81,8 @@ def go_live_readiness(row: pd.Series) -> tuple[str, str]:
     blocker = clean_text(row.get("blocker"))
     if normalize_text(blocker) not in {"", "n/a", "no blocker"}:
         return "Blocked", f"Resolve the recorded blocker: {blocker}."
+    if normalize_text(row.get("activation_status")) == "blocked":
+        return "Blocked", "Confirm and resolve the recorded activation hold."
     uat_status = normalize_text(row.get("uat_status"))
     if uat_status == "failed":
         return "Blocked", "Resolve the failed customer acceptance test."

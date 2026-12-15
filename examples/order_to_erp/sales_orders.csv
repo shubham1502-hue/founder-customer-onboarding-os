@@ -1,0 +1,7 @@
+so_line_id,po_line_id,item_code,location,quantity,unit_price_inr
+S001,P001,I-A,W-N,10,100
+S003,P003,I-B,W-N,6,200
+S004,P004,I-B,W-S,4,200
+S005,P004,I-B,W-S,4,200
+S006,P005,I-A,W-N,3,100
+S007,P007,I-A,W-N,1,100

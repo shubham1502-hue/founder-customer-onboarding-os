@@ -90,3 +90,11 @@ def test_readiness_keeps_prior_activation_status_and_operational_blocks():
     assert go_live_readiness(pd.Series({"activation_status": "Activated"}))[0] == "Already activated"
     row = pd.Series({"activation_status": "In progress", "blocker": "Warehouse mapping blocked"})
     assert go_live_readiness(row)[0] == "Blocked"
+
+
+def test_explicit_blocked_status_cannot_be_ready_without_blocker_text():
+    row = pd.Series({"activation_status": "Blocked", "integration_required": "No",
+                     "data_migration_required": "No", "activation_criteria": "Agreed",
+                     "onboarding_owner": "Owner", "training_completed": "Yes",
+                     "uat_status": "Signed off"})
+    assert go_live_readiness(row)[0] == "Blocked"
